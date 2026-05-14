@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Flutter tool needs INTERNET for hot reload / breakpoints -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Allow HTTP (non-TLS) in debug builds only -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>
