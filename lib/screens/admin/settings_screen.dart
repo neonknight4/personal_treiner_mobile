@@ -170,8 +170,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Switch(
           value: value,
           onChanged: enabled ? onChanged : null,
-          activeThumbColor: AppColors.adminAccent,
-          activeTrackColor: AppColors.adminAccent.withValues(alpha: 0.4),
+          activeThumbColor: AppColors.accent,
+          activeTrackColor: AppColors.accent.withValues(alpha: 0.4),
         ),
       ]),
     );

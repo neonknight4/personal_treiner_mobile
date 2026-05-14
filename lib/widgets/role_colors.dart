@@ -1,60 +1,51 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
+// PT design uses a single unified palette for all roles.
+// Role distinction is expressed through content (tabs, features), not color.
 class RoleColors {
   final Color bg0, bg1, bg2, bg3, bg4;
   final Color borderSubtle, borderDefault, borderStrong;
-  final Color textPrimary, textSecondary, textTertiary, textQuaternary;
-  final Color accent, accentSoft, accentBorder, accentText;
+  final Color textPrimary, textSecondary, textTertiary, textQuaternary, textInverse;
+  final Color accent, accentSoft, accentBorder, accentText, accentDark;
+  final Color success, warning, danger;
 
   const RoleColors._({
     required this.bg0, required this.bg1, required this.bg2,
     required this.bg3, required this.bg4,
     required this.borderSubtle, required this.borderDefault, required this.borderStrong,
     required this.textPrimary, required this.textSecondary,
-    required this.textTertiary, required this.textQuaternary,
+    required this.textTertiary, required this.textQuaternary, required this.textInverse,
     required this.accent, required this.accentSoft,
-    required this.accentBorder, required this.accentText,
+    required this.accentBorder, required this.accentText, required this.accentDark,
+    required this.success, required this.warning, required this.danger,
   });
 
-  static const RoleColors admin = RoleColors._(
-    bg0: AppColors.adminBg0, bg1: AppColors.adminBg1,
-    bg2: AppColors.adminBg2, bg3: AppColors.adminBg3, bg4: AppColors.adminBg4,
-    borderSubtle: AppColors.adminBorderSubtle, borderDefault: AppColors.adminBorderDefault,
-    borderStrong: AppColors.adminBorderStrong,
-    textPrimary: AppColors.adminTextPrimary, textSecondary: AppColors.adminTextSecondary,
-    textTertiary: AppColors.adminTextTertiary, textQuaternary: AppColors.adminTextQuaternary,
-    accent: AppColors.adminAccent, accentSoft: AppColors.adminAccentSoft,
-    accentBorder: AppColors.adminAccentBorder, accentText: AppColors.adminAccentText,
+  static const RoleColors pt = RoleColors._(
+    bg0: AppColors.bg0,
+    bg1: AppColors.bg1,
+    bg2: AppColors.bg2,
+    bg3: AppColors.bg3,
+    bg4: AppColors.bg4,
+    borderSubtle:  AppColors.borderSubtle,
+    borderDefault: AppColors.borderDefault,
+    borderStrong:  AppColors.borderStrong,
+    textPrimary:    AppColors.textPrimary,
+    textSecondary:  AppColors.textSecondary,
+    textTertiary:   AppColors.textTertiary,
+    textQuaternary: AppColors.textQuaternary,
+    textInverse:    AppColors.textInverse,
+    accent:       AppColors.accent,
+    accentSoft:   AppColors.accentSoft,
+    accentBorder: AppColors.accentBorder,
+    accentText:   AppColors.accentText,
+    accentDark:   AppColors.accentDark,
+    success: AppColors.success,
+    warning: AppColors.warning,
+    danger:  AppColors.danger,
   );
 
-  static const RoleColors superadmin = RoleColors._(
-    bg0: AppColors.adminBg0, bg1: AppColors.adminBg1,
-    bg2: AppColors.adminBg2, bg3: AppColors.adminBg3, bg4: AppColors.adminBg4,
-    borderSubtle: AppColors.adminBorderSubtle, borderDefault: AppColors.adminBorderDefault,
-    borderStrong: AppColors.adminBorderStrong,
-    textPrimary: AppColors.adminTextPrimary, textSecondary: AppColors.adminTextSecondary,
-    textTertiary: AppColors.adminTextTertiary, textQuaternary: AppColors.adminTextQuaternary,
-    accent: AppColors.superadminAccent, accentSoft: AppColors.superadminAccentSoft,
-    accentBorder: AppColors.superadminAccentBorder, accentText: AppColors.superadminAccentText,
-  );
-
-  static const RoleColors user = RoleColors._(
-    bg0: AppColors.userBg0, bg1: AppColors.userBg1,
-    bg2: AppColors.userBg2, bg3: AppColors.userBg3, bg4: AppColors.userBg4,
-    borderSubtle: AppColors.userBorderSubtle, borderDefault: AppColors.userBorderDefault,
-    borderStrong: AppColors.userBorderStrong,
-    textPrimary: AppColors.userTextPrimary, textSecondary: AppColors.userTextSecondary,
-    textTertiary: AppColors.userTextTertiary, textQuaternary: AppColors.userTextQuaternary,
-    accent: AppColors.userAccent, accentSoft: AppColors.userAccentSoft,
-    accentBorder: AppColors.userAccentBorder, accentText: AppColors.userAccentText,
-  );
-
-  static RoleColors forRole(String role) {
-    if (role == 'superadmin') return superadmin;
-    if (role == 'admin') return admin;
-    return user;
-  }
+  static RoleColors forRole(String role) => pt;
 }
 
 class RoleColorsProvider extends InheritedWidget {

@@ -52,7 +52,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final slide = _slides[_step];
 
     return Scaffold(
-      backgroundColor: AppColors.adminBg0,
+      backgroundColor: AppColors.bg0,
       body: SafeArea(
         child: Stack(children: [
           Column(children: [
@@ -63,7 +63,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 onPressed: _skip,
                 child: Text(
                   'Preskoči',
-                  style: TextStyle(fontSize: 13, color: AppColors.adminTextTertiary),
+                  style: TextStyle(fontSize: 13, color: AppColors.textTertiary),
                 ),
               ),
             ),
@@ -74,8 +74,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Container(
                   width: 220, height: 220,
                   decoration: BoxDecoration(
-                    color: AppColors.adminBg1,
-                    border: Border.all(color: AppColors.adminBorderSubtle),
+                    color: AppColors.bg1,
+                    border: Border.all(color: AppColors.borderSubtle),
                     borderRadius: BorderRadius.circular(32),
                   ),
                   child: Stack(children: [
@@ -84,7 +84,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(32),
                           gradient: RadialGradient(
-                            colors: [AppColors.adminAccentSoft, Colors.transparent],
+                            colors: [AppColors.accentSoft, Colors.transparent],
                           ),
                         ),
                       ),
@@ -105,7 +105,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   style: TextStyle(
                     fontSize: 28, fontWeight: FontWeight.w500,
                     letterSpacing: -0.56, height: 1.15,
-                    color: AppColors.adminTextPrimary,
+                    color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -113,7 +113,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   slide.desc,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 14, color: AppColors.adminTextSecondary,
+                    fontSize: 14, color: AppColors.textSecondary,
                     height: 1.55,
                   ),
                 ),
@@ -133,7 +133,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     width: active ? 22 : 6,
                     height: 6,
                     decoration: BoxDecoration(
-                      color: active ? AppColors.adminAccent : AppColors.adminBg4,
+                      color: active ? AppColors.accent : AppColors.bg4,
                       borderRadius: BorderRadius.circular(999),
                     ),
                   );
@@ -150,8 +150,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: ElevatedButton(
                   onPressed: _next,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.adminTextPrimary,
-                    foregroundColor: AppColors.adminBg0,
+                    backgroundColor: AppColors.textPrimary,
+                    foregroundColor: AppColors.bg0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -217,7 +217,7 @@ class _LogoIllo extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(11),
               border: Border.all(
-                color: AppColors.adminTextSecondary.withValues(alpha:0.5),
+                color: AppColors.textSecondary.withValues(alpha:0.5),
                 width: 1.5,
               ),
             ),
@@ -229,7 +229,7 @@ class _LogoIllo extends StatelessWidget {
             width: 80, height: 80,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(11),
-              color: AppColors.adminAccent,
+              color: AppColors.accent,
             ),
           ),
         ),
@@ -243,10 +243,10 @@ class _ListIllo extends StatelessWidget {
   Widget build(BuildContext context) {
     final widths = [1.0, 0.7, 0.85, 0.55];
     final colors = [
-      AppColors.adminBg3,
-      AppColors.adminBg3,
-      AppColors.adminBg3,
-      AppColors.adminAccent,
+      AppColors.bg3,
+      AppColors.bg3,
+      AppColors.bg3,
+      AppColors.accent,
     ];
     return SizedBox(
       width: 160, height: 160,
@@ -289,18 +289,18 @@ class _CheckPainter extends CustomPainter {
     final r = size.width * 0.43;
 
     final borderPaint = Paint()
-      ..color = AppColors.adminBorderStrong
+      ..color = AppColors.borderStrong
       ..strokeWidth = 1.5
       ..style = PaintingStyle.stroke;
 
     final accentPaint = Paint()
-      ..color = AppColors.adminAccent
+      ..color = AppColors.accent
       ..strokeWidth = 3.0
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
     final checkPaint = Paint()
-      ..color = AppColors.adminAccent
+      ..color = AppColors.accent
       ..strokeWidth = 3.0
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round

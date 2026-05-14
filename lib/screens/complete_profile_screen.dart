@@ -48,8 +48,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       case 1: return AppColors.danger;
       case 2: return AppColors.warning;
       case 3:
-      case 4: return AppColors.userAccent;
-      default: return AppColors.adminBg4;
+      case 4: return AppColors.accent;
+      default: return AppColors.bg4;
     }
   }
 
@@ -92,7 +92,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.userBg0,
+      backgroundColor: AppColors.bg0,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 64, 24, 24),
@@ -100,39 +100,39 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
             Container(
               width: 44, height: 44,
               decoration: BoxDecoration(
-                color: AppColors.userAccentSoft,
-                border: Border.all(color: AppColors.userAccentBorder),
+                color: AppColors.accentSoft,
+                border: Border.all(color: AppColors.accentBorder),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.lock_outline, color: AppColors.userAccentText, size: 20),
+              child: const Icon(Icons.lock_outline, color: AppColors.accentText, size: 20),
             ),
             const SizedBox(height: 18),
             const Text(
               'Postavi novu lozinku',
               style: TextStyle(
                 fontSize: 22, fontWeight: FontWeight.w500,
-                letterSpacing: -0.4, color: AppColors.userTextPrimary,
+                letterSpacing: -0.4, color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
             const Text(
               'Pre prvog prijavljivanja moraš da promeniš privremenu lozinku.',
               style: TextStyle(
-                fontSize: 13, color: AppColors.userTextSecondary, height: 1.5,
+                fontSize: 13, color: AppColors.textSecondary, height: 1.5,
               ),
             ),
             const SizedBox(height: 24),
 
             // New password
             const Text('Nova lozinka',
-              style: TextStyle(fontSize: 12, color: AppColors.userTextSecondary, fontWeight: FontWeight.w500)),
+              style: TextStyle(fontSize: 12, color: AppColors.textSecondary, fontWeight: FontWeight.w500)),
             const SizedBox(height: 7),
             TextField(
               controller: _newPass,
               obscureText: true,
               onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(hintText: 'Najmanje 8 karaktera'),
-              style: const TextStyle(color: AppColors.userTextPrimary),
+              style: const TextStyle(color: AppColors.textPrimary),
             ),
             if (_newPass.text.isNotEmpty) ...[
               const SizedBox(height: 8),
@@ -141,7 +141,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   height: 3,
                   margin: const EdgeInsets.only(right: 4),
                   decoration: BoxDecoration(
-                    color: i < _strength ? _strengthColor : AppColors.userBg3,
+                    color: i < _strength ? _strengthColor : AppColors.bg3,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -158,13 +158,13 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
             // Confirm password
             const Text('Potvrdi lozinku',
-              style: TextStyle(fontSize: 12, color: AppColors.userTextSecondary, fontWeight: FontWeight.w500)),
+              style: TextStyle(fontSize: 12, color: AppColors.textSecondary, fontWeight: FontWeight.w500)),
             const SizedBox(height: 7),
             TextField(
               controller: _confirmPass,
               obscureText: true,
               decoration: const InputDecoration(hintText: '••••••••'),
-              style: const TextStyle(color: AppColors.userTextPrimary),
+              style: const TextStyle(color: AppColors.textPrimary),
             ),
             const SizedBox(height: 14),
 
@@ -172,8 +172,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.userBg1,
-                border: Border.all(color: AppColors.userBorderSubtle),
+                color: AppColors.bg1,
+                border: Border.all(color: AppColors.borderSubtle),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -182,7 +182,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   Text(
                     'ZAHTEVI',
                     style: GoogleFonts.jetBrainsMono(
-                      fontSize: 9, color: AppColors.userTextTertiary, letterSpacing: 1.4,
+                      fontSize: 9, color: AppColors.textTertiary, letterSpacing: 1.4,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -195,7 +195,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                               width: 13, height: 13,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                border: Border.all(color: AppColors.userTextQuaternary, width: 1.5),
+                                border: Border.all(color: AppColors.textQuaternary, width: 1.5),
                               ),
                             ),
                       const SizedBox(width: 8),
@@ -204,8 +204,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         style: TextStyle(
                           fontSize: 12,
                           color: _reqMet(i)
-                              ? AppColors.userTextSecondary
-                              : AppColors.userTextTertiary,
+                              ? AppColors.textSecondary
+                              : AppColors.textTertiary,
                         ),
                       ),
                     ]),
@@ -234,8 +234,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               child: ElevatedButton(
                 onPressed: _loading ? null : _save,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.userTextPrimary,
-                  foregroundColor: AppColors.userBg0,
+                  backgroundColor: AppColors.textPrimary,
+                  foregroundColor: AppColors.bg0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -245,7 +245,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         width: 20, height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: AppColors.userBg0,
+                          color: AppColors.bg0,
                         ),
                       )
                     : const Text('Sačuvaj i nastavi',

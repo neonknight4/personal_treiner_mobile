@@ -20,12 +20,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _done = false;
   bool _requiresVerification = false;
 
-  Color get _bg            => AppColors.adminBg0;
-  Color get _textPrimary   => AppColors.adminTextPrimary;
-  Color get _textSecondary => AppColors.adminTextSecondary;
-  Color get _textTertiary  => AppColors.adminTextTertiary;
-  Color get _accent        => AppColors.adminAccent;
-  Color get _accentText    => AppColors.adminAccentText;
+  Color get _bg            => AppColors.bg0;
+  Color get _textPrimary   => AppColors.textPrimary;
+  Color get _textSecondary => AppColors.textSecondary;
+  Color get _textTertiary  => AppColors.textTertiary;
+  Color get _accent        => AppColors.accent;
+  Color get _accentText    => AppColors.accentText;
 
   Future<void> _register() async {
     final email    = _email.text.trim();

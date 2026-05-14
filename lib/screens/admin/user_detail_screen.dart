@@ -104,7 +104,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
     final newPass = await showDialog<String>(
       context: context,
       builder: (_) => AlertDialog(
-        backgroundColor: AppColors.adminBg2,
+        backgroundColor: AppColors.bg2,
         title: const Text('Nova lozinka', style: TextStyle(fontSize: 16)),
         content: TextField(
           controller: ctrl,
@@ -141,7 +141,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        backgroundColor: AppColors.adminBg2,
+        backgroundColor: AppColors.bg2,
         title: const Text('Obriši korisnika', style: TextStyle(fontSize: 16)),
         content: Text(
           'Ovo briše korisnika "${_user.email}" trajno. Nastavi?',
@@ -244,8 +244,8 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                             decoration: BoxDecoration(
-                              color: AppColors.adminAccentSoft,
-                              border: Border.all(color: AppColors.adminAccentBorder),
+                              color: AppColors.accentSoft,
+                              border: Border.all(color: AppColors.accentBorder),
                               borderRadius: BorderRadius.circular(5),
                             ),
                             child: Text(
@@ -253,8 +253,8 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               style: GoogleFonts.jetBrainsMono(
                                 fontSize: 9,
                                 color: _user.role == 'superadmin'
-                                    ? AppColors.superadminAccentText
-                                    : AppColors.adminAccentText,
+                                    ? AppColors.accentText
+                                    : AppColors.accentText,
                                 letterSpacing: 0.4,
                               ),
                             ),

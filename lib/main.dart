@@ -46,11 +46,9 @@ class _StarterCoreAppState extends State<StarterCoreApp> {
       role: _role,
       colors: RoleColors.forRole(_role),
       child: MaterialApp(
-        title: 'Starter Core',
+        title: 'Peak',
         debugShowCheckedModeBanner: false,
-        theme: _role == 'superadmin' ? AppTheme.superadmin()
-             : _role == 'admin'      ? AppTheme.admin()
-             : AppTheme.user(),
+        theme: AppTheme.pt(),
         home: _loggedIn
             ? ShellScreen(role: _role, onLogout: _onLogout)
             : IndexScreen(onLogin: _onLogin),

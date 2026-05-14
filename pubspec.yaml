@@ -1,5 +1,5 @@
-name: starter_core_mobile
-description: "Starter Core — Flutter mobile app (Android & iOS) with REST API."
+name: personal_trainer_mobile
+description: "Personal Trainer — Flutter mobile app za trenere i klijente."
 publish_to: 'none'
 
 version: 1.0.0+1

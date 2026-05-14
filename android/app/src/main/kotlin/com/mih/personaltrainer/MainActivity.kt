@@ -1,4 +1,4 @@
-package com.starter.starter_core_mobile
+package com.mih.personaltrainer
 
 import io.flutter.embedding.android.FlutterActivity
 

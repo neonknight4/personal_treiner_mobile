@@ -2,6 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
+import '../theme/app_tokens.dart';
+import '../widgets/common.dart';
 import '../services/api_service.dart';
 import '../services/api_errors.dart';
 import '../services/auth_service.dart';
@@ -21,9 +23,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final _email    = TextEditingController();
   final _password = TextEditingController();
   late final TapGestureRecognizer _registerRecognizer;
-  bool _remember  = true;
-  bool _showPass  = false;
-  bool _loading   = false;
+  bool _showPass = false;
+  bool _loading  = false;
   String? _error;
 
   @override
@@ -73,146 +74,121 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  Color get _bg           => AppColors.adminBg0;
-  Color get _textPrimary  => AppColors.adminTextPrimary;
-  Color get _textSecondary=> AppColors.adminTextSecondary;
-  Color get _textTertiary => AppColors.adminTextTertiary;
-  Color get _accentText   => AppColors.adminAccentText;
-  Color get _accent       => AppColors.adminAccent;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _bg,
+      backgroundColor: AppColors.bg0,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: ListView(
-            padding: const EdgeInsets.symmetric(vertical: 32),
+            padding: const EdgeInsets.fromLTRB(0, 24, 0, 32),
             children: [
-              _Logo(),
-              const SizedBox(height: 40),
-              Text(
-                'Dobrodošao nazad',
+              const PTLogo(size: 32),
+              const SizedBox(height: 32),
+
+              const Text(
+                'Dobrodošao',
                 style: TextStyle(
-                  fontSize: 28, fontWeight: FontWeight.w500,
-                  color: _textPrimary, letterSpacing: -0.5,
+                  fontSize: 30, fontWeight: FontWeight.w700,
+                  color: AppColors.textPrimary, letterSpacing: -0.03 * 30,
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                'Prijavi se da nastaviš.',
-                style: TextStyle(fontSize: 14, color: _textSecondary),
+              const Text(
+                'Prijavi se da nastaviš trening.',
+                style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 32),
 
-              Text('Email adresa',
-                style: TextStyle(fontSize: 12, color: _textSecondary, fontWeight: FontWeight.w500)),
-              const SizedBox(height: 7),
+              // Email
+              const Text('EMAIL',
+                style: TextStyle(fontSize: 11, color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w600, letterSpacing: 0.04 * 11)),
+              const SizedBox(height: 8),
               TextField(
                 controller: _email,
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(hintText: 'ti@example.com'),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
 
+              // Password
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('Lozinka',
-                  style: TextStyle(fontSize: 12, color: _textSecondary, fontWeight: FontWeight.w500)),
-                Text('Zaboravljena?',
-                  style: TextStyle(fontSize: 12, color: _accentText)),
+                const Text('LOZINKA',
+                  style: TextStyle(fontSize: 11, color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w600, letterSpacing: 0.04 * 11)),
+                GestureDetector(
+                  onTap: () {},
+                  child: const Text('Zaboravljena?',
+                    style: TextStyle(fontSize: 12, color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w600)),
+                ),
               ]),
-              const SizedBox(height: 7),
+              const SizedBox(height: 8),
               TextField(
                 controller: _password,
                 obscureText: !_showPass,
+                onSubmitted: (_) => _login(),
                 decoration: InputDecoration(
-                  hintText: 'Najmanje 8 karaktera',
+                  hintText: '••••••••',
                   suffixIcon: IconButton(
                     icon: Icon(
                       _showPass ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                      size: 18, color: _textTertiary,
+                      size: 18, color: AppColors.textTertiary,
                     ),
                     onPressed: () => setState(() => _showPass = !_showPass),
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
-
-              Row(children: [
-                SizedBox(
-                  width: 22, height: 22,
-                  child: Checkbox(
-                    value: _remember,
-                    onChanged: (v) => setState(() => _remember = v ?? false),
-                    activeColor: _accent,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text('Zapamti me na ovom uređaju',
-                  style: TextStyle(fontSize: 13, color: _textSecondary)),
-              ]),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8 + 16),
 
               if (_error != null) ...[
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.danger.withValues(alpha:0.1),
-                    border: Border.all(color: AppColors.danger.withValues(alpha:0.3)),
-                    borderRadius: BorderRadius.circular(10),
+                    color: AppColors.danger.withValues(alpha: 0.08),
+                    border: Border.all(color: AppColors.danger.withValues(alpha: 0.25)),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   child: Text(_error!,
-                    style: TextStyle(fontSize: 13, color: AppColors.danger)),
+                    style: const TextStyle(fontSize: 13, color: AppColors.danger)),
                 ),
                 const SizedBox(height: 12),
               ],
 
-              ElevatedButton(
-                onPressed: _loading ? null : _login,
-                child: _loading
-                    ? SizedBox(
-                        width: 20, height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: _bg,
-                        ),
-                      )
-                    : Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: const [
-                          Text('Prijavi se'),
-                          SizedBox(width: 8),
-                          Icon(Icons.arrow_forward, size: 16),
-                        ],
-                      ),
+              PTAccentButton(
+                label: 'Prijavi se',
+                onTap: _login,
+                loading: _loading,
+                height: 52,
               ),
               const SizedBox(height: 20),
 
               Row(children: [
-                Expanded(child: Divider(color: AppColors.adminBorderSubtle)),
+                const Expanded(child: Divider(color: AppColors.borderSubtle)),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
                     'ILI',
                     style: GoogleFonts.jetBrainsMono(
-                      fontSize: 11, color: _textTertiary, letterSpacing: 1.2,
+                      fontSize: 11, color: AppColors.textTertiary, letterSpacing: 1.2,
                     ),
                   ),
                 ),
-                Expanded(child: Divider(color: AppColors.adminBorderSubtle)),
+                const Expanded(child: Divider(color: AppColors.borderSubtle)),
               ]),
               const SizedBox(height: 16),
 
               Center(
                 child: Text.rich(TextSpan(
-                  style: TextStyle(fontSize: 13, color: _textTertiary),
+                  style: const TextStyle(fontSize: 13, color: AppColors.textTertiary),
                   children: [
                     const TextSpan(text: 'Nemaš nalog? '),
                     TextSpan(
                       text: 'Registruj se',
-                      style: TextStyle(
-                        color: _accentText, fontWeight: FontWeight.w500,
+                      style: const TextStyle(
+                        color: AppColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                       recognizer: _registerRecognizer,
                     ),
@@ -232,64 +208,5 @@ class _LoginScreenState extends State<LoginScreen> {
     _password.dispose();
     _registerRecognizer.dispose();
     super.dispose();
-  }
-}
-
-class _Logo extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    const c = AppColors.adminTextPrimary;
-    const t = AppColors.adminTextTertiary;
-    return Row(children: [
-      SizedBox(
-        width: 32, height: 32,
-        child: Stack(children: [
-          Positioned(
-            left: 3, top: 3,
-            child: Container(
-              width: 16, height: 16,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(
-                  color: Color.fromRGBO(244, 244, 246, 0.5),
-                  width: 1.5,
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            left: 13, top: 13,
-            child: Container(
-              width: 16, height: 16,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
-                color: c,
-              ),
-            ),
-          ),
-        ]),
-      ),
-      const SizedBox(width: 10),
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text(
-            'starter core',
-            style: TextStyle(
-              fontSize: 15, fontWeight: FontWeight.w600,
-              color: c, height: 1,
-            ),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            'ADMIN',
-            style: GoogleFonts.jetBrainsMono(
-              fontSize: 9, color: t, letterSpacing: 1.4, height: 1,
-            ),
-          ),
-        ],
-      ),
-    ]);
   }
 }

@@ -52,7 +52,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
     if (event.contains('FAILURE') || event.contains('DELETED')) return AppColors.danger;
     if (event.contains('SUCCESS') || event.contains('ACTIVATED') || event.contains('CREATED')) return AppColors.success;
     if (event.contains('DEACTIVATED') || event.contains('RESET')) return AppColors.warning;
-    return AppColors.adminTextTertiary;
+    return AppColors.textTertiary;
   }
 
   @override

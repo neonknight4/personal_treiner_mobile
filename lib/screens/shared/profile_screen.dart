@@ -177,15 +177,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: AppColors.adminAccentSoft,
-                          border: Border.all(color: AppColors.adminAccentBorder),
+                          color: AppColors.accentSoft,
+                          border: Border.all(color: AppColors.accentBorder),
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
                           'ADMIN PRISTUP',
                           style: GoogleFonts.jetBrainsMono(
                             fontSize: 10,
-                            color: AppColors.adminAccentText,
+                            color: AppColors.accentText,
                             letterSpacing: 0.8,
                           ),
                         ),

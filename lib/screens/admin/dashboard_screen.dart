@@ -160,7 +160,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       Expanded(child: _StatCard(
                         label: 'Superadmin', value: _get('superadminUsers'),
                         icon: Icons.verified_outlined,
-                        c: c, accentColor: AppColors.superadminAccent,
+                        c: c, accentColor: AppColors.accent,
                       )),
                     ]),
                   ),

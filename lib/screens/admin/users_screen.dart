@@ -523,8 +523,8 @@ class _UserRow extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
-                        color: AppColors.adminAccentSoft,
-                        border: Border.all(color: AppColors.adminAccentBorder),
+                        color: AppColors.accentSoft,
+                        border: Border.all(color: AppColors.accentBorder),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
@@ -532,8 +532,8 @@ class _UserRow extends StatelessWidget {
                         style: GoogleFonts.jetBrainsMono(
                           fontSize: 9,
                           color: user.role == 'superadmin'
-                              ? AppColors.superadminAccentText
-                              : AppColors.adminAccentText,
+                              ? AppColors.accentText
+                              : AppColors.accentText,
                           letterSpacing: 0.4,
                         ),
                       ),

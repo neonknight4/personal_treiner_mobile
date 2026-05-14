@@ -85,7 +85,7 @@ class _EditUserScreenState extends State<EditUserScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        backgroundColor: AppColors.adminBg2,
+        backgroundColor: AppColors.bg2,
         title: const Text('Obriši korisnika', style: TextStyle(fontSize: 16)),
         content: Text('Ovo briše korisnika "${widget.user!.email}" trajno. Nastavi?',
           style: const TextStyle(fontSize: 13)),
@@ -118,7 +118,7 @@ class _EditUserScreenState extends State<EditUserScreen> {
     final newPass = await showDialog<String>(
       context: context,
       builder: (_) => AlertDialog(
-        backgroundColor: AppColors.adminBg2,
+        backgroundColor: AppColors.bg2,
         title: const Text('Nova lozinka', style: TextStyle(fontSize: 16)),
         content: TextField(
           controller: ctrl,
@@ -187,14 +187,14 @@ class _EditUserScreenState extends State<EditUserScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: AppColors.adminAccentSoft,
-                      border: Border.all(color: AppColors.adminAccentBorder),
+                      color: AppColors.accentSoft,
+                      border: Border.all(color: AppColors.accentBorder),
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
                       'ID · ${widget.user!.id}',
                       style: GoogleFonts.jetBrainsMono(
-                        fontSize: 10, color: AppColors.adminAccentText, letterSpacing: 0.6,
+                        fontSize: 10, color: AppColors.accentText, letterSpacing: 0.6,
                       ),
                     ),
                   ),
@@ -359,10 +359,10 @@ class _EditUserScreenState extends State<EditUserScreen> {
               width: 36, height: 20,
               padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
-                color: _active ? AppColors.adminAccent : c.bg3,
+                color: _active ? AppColors.accent : c.bg3,
                 borderRadius: BorderRadius.circular(999),
                 border: Border.all(
-                  color: _active ? AppColors.adminAccentBorder : c.borderDefault,
+                  color: _active ? AppColors.accentBorder : c.borderDefault,
                 ),
               ),
               child: Align(
@@ -479,9 +479,9 @@ class _RolePicker extends StatelessWidget {
       spacing: 8, runSpacing: 8,
       children: roles.map((r) {
         final isSelected = selected == r;
-        final accent = r == 'superadmin' ? AppColors.superadminAccent : AppColors.adminAccent;
-        final accentSoft = r == 'superadmin' ? AppColors.superadminAccentSoft : AppColors.adminAccentSoft;
-        final accentBorder = r == 'superadmin' ? AppColors.superadminAccentBorder : AppColors.adminAccentBorder;
+        final accent = r == 'superadmin' ? AppColors.accent : AppColors.accent;
+        final accentSoft = r == 'superadmin' ? AppColors.accentSoft : AppColors.accentSoft;
+        final accentBorder = r == 'superadmin' ? AppColors.accentBorder : AppColors.accentBorder;
         return GestureDetector(
           onTap: () => onChanged(r),
           child: Container(
