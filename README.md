@@ -1,6 +1,6 @@
-# starter_core_mobile
+# Personal Trainer - mobile app (Flutter)
 
-Flutter mobile app for the [starter-core](../starter-core) Jakarta EE 10 backend.
+Android / iOS client for a personal trainer app. The backend is my Jakarta EE 10 template [starter-core](https://github.com/neonknight4/starter-core) (private repository). The app started as `starter_core_mobile`, the template's mobile client, so login, user management and the admin screens below are already done; trainer and client features (exercises, programs, workout logs, body measurements) are planned in `PLAN.md`.
 
 ## Setup
 
@@ -23,6 +23,8 @@ flutter run -d iPhone --dart-define=API_URL=http://localhost:8081/api
 ```
 
 ## Dev credentials
+
+Only for a local development database (seed data), not a real server.
 
 | identifier | password | role |
 |---|---|---|
